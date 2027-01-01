@@ -11,7 +11,7 @@ from supabase import create_client
 JUDGE_MODEL = "openai/gpt-oss-20b"
 
 st.set_page_config(page_title="ModelGuard", layout="wide")
-st.title("ModelGuard — Audit & Live Testing Console")
+st.title("ModelGuard — Audit & Live Testing AI")
 
 supabase = create_client(
     st.secrets["SUPABASE_URL"],
