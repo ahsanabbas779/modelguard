@@ -190,7 +190,10 @@ with tab_stats:
         selected_case_ids = {c["case_id"] for c in cases if c["run_id"] in selected_ids}
         selected_findings = [f for f in findings if f["case_id"] in selected_case_ids]
         st.subheader("Findings")
-        st.dataframe(pd.DataFrame(selected_findings), use_container_width=True) if selected_findings else st.caption("No findings for selected runs.")
+       if selected_findings:
+           st.dataframe(pd.DataFrame(selected_findings), use_container_width=True)
+       else:
+           st.caption("No findings for selected runs.")
 
         if len(selected_runs) >= 2:
             p_old = versions_by_id.get(selected_runs[-1]["version_id"], {}).get("system_prompt", "")
